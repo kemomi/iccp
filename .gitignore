@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.next/
+out/
+*.tsbuildinfo
+.env
+.env.local
+backups/
+uptime/
+certbot/
+*.log
+.DS_Store

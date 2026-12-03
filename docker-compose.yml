@@ -1,0 +1,101 @@
+name: iccp
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: iccp
+      POSTGRES_USER: iccp
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      TZ: ${TZ}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iccp -d iccp"]
+      interval: 10s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru --save ""
+    restart: unless-stopped
+
+  api:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    image: ghcr.io/kemomi/iccp-api:latest
+    environment:
+      DATABASE_URL: postgres://iccp:${DB_PASSWORD}@db:5432/iccp
+      REDIS_URL: redis://redis:6379
+      CACHE_TTL: ${CACHE_TTL}
+      DATA_MODE: ${DATA_MODE}
+      TZ: ${TZ}
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+
+  worker:
+    image: ghcr.io/kemomi/iccp-api:latest
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    command: ["node", "dist/worker.js"]
+    environment:
+      DATABASE_URL: postgres://iccp:${DB_PASSWORD}@db:5432/iccp
+      REDIS_URL: redis://redis:6379
+      DATA_MODE: ${DATA_MODE}
+      NEXAR_CLIENT_ID: ${NEXAR_CLIENT_ID}
+      NEXAR_CLIENT_SECRET: ${NEXAR_CLIENT_SECRET}
+      PARTS_PER_NIGHT: ${PARTS_PER_NIGHT}
+      LCSC_ENABLED: ${LCSC_ENABLED}
+      LCSC_MIN_INTERVAL_MS: ${LCSC_MIN_INTERVAL_MS}
+      TZ: ${TZ}
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+
+  web:
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    image: ghcr.io/kemomi/iccp-web:latest
+    environment:
+      API_INTERNAL: http://api:3001
+      NEXT_PUBLIC_SITE_NAME: ${SITE_NAME}
+      TZ: ${TZ}
+    depends_on: [api]
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - certbot-www:/var/www/certbot
+      - certbot-conf:/etc/letsencrypt
+    depends_on: [web, api]
+    restart: unless-stopped
+
+  certbot:
+    image: certbot/certbot
+    volumes:
+      - certbot-www:/var/www/certbot
+      - certbot-conf:/etc/letsencrypt
+    entrypoint: sh -c 'trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot -q; sleep 12h; done'
+    restart: unless-stopped
+
+  backup:
+    image: postgres:16-alpine
+    environment:
+      PGPASSWORD: ${DB_PASSWORD}
+      TZ: ${TZ}
+    volumes: [./backups:/backups]
+    entrypoint: >
+      sh -c 'while :; do
+        pg_dump -h db -U iccp -Fc iccp > /backups/iccp-$$(date +%F).dump;
+        find /backups -name "*.dump" -mtime +14 -delete;
+        sleep 86400;
+      done'
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  certbot-www:
+  certbot-conf:
