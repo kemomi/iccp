@@ -1,1 +1,2 @@
 document.getElementById('search').addEventListener('submit',e=>{e.preventDefault();const p=document.getElementById('model').value.trim();if(!/^[A-Za-z0-9][A-Za-z0-9 ._+/#:-]{0,98}$/.test(p)){document.getElementById('note').textContent='请检查料号格式';return}chrome.tabs.create({url:'https://www.ic.net.cn/search/'+encodeURIComponent(p)+'.html?isExact=1'});});
+document.getElementById('dashboard').onclick=()=>chrome.tabs.create({url:chrome.runtime.getURL('dashboard.html')});

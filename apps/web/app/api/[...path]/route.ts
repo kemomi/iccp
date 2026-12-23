@@ -7,7 +7,7 @@ async function proxy(req: NextRequest, params: { path: string[] }) {
   const isWorkspace = params.path[0] === 'workspace';
   const headers: Record<string,string> = {'content-type': 'application/json', 'x-forwarded-for': req.headers.get('x-real-ip') ?? ''};
   if(isWorkspace){
-    for(const name of ['cookie','origin','x-csrf-token']){const value=req.headers.get(name);if(value)headers[name]=value}
+    for(const name of ['cookie','origin','x-csrf-token','authorization']){const value=req.headers.get(name);if(value)headers[name]=value}
   }
   const init: RequestInit = {method:req.method,headers,cache:'no-store',redirect:'manual'};
   if (req.method === 'POST') init.body = await req.text();

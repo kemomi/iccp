@@ -1,1 +1,1 @@
-{"manifest_version":3,"name":"IC Sakura 料号工作台","version":"0.1.0","description":"打开独立 BOM 工作台及 IC 交易网官方查询，不读取网页或账号凭据。","action":{"default_title":"IC Sakura","default_popup":"popup.html"}}
+{"manifest_version":3,"name":"IC Sakura 库存趋势","version":"0.2.0","description":"料号库存趋势、本地 BOM、用户主动授权的库存上传；不读取第三方页面或账号凭据。","permissions":["storage"],"host_permissions":["https://ic.oksakura.com/*"],"action":{"default_title":"IC Sakura","default_popup":"popup.html"}}
