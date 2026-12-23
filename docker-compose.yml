@@ -27,6 +27,8 @@ services:
       DATABASE_URL: postgres://iccp:${DB_PASSWORD}@db:5432/iccp
       REDIS_URL: redis://redis:6379
       CACHE_TTL: ${CACHE_TTL}
+      WORKSPACE_ENABLED: ${WORKSPACE_ENABLED:-false}
+      WORKSPACE_ORIGIN: ${WORKSPACE_ORIGIN:-http://localhost:3000}
       DATA_MODE: ${DATA_MODE}
       TZ: ${TZ}
     depends_on:

@@ -20,8 +20,8 @@ export default function AboutPage() {
     + 0.10×厂牌先验权重`}</pre>
       <h2 className="mt-6 font-semibold">隐私</h2>
       <p className="mt-2 text-sm">
-        本站不设账号、不收集个人信息。关注清单、监控规则、询价备忘全部保存在你的浏览器 localStorage 中；
-        搜索埋点仅记录关键词与 IP 的不可逆哈希前 16 位，用于防刷与热度统计。
+        公开行情无需账号。原关注清单、监控规则、询价备忘保存在浏览器 localStorage 中；
+        公开搜索埋点仅记录关键词与 IP 的不可逆哈希前 16 位，用于防刷与热度统计。库存工作台独立账号的主动提交数据默认私有，只有用户开启明确授权才向运营管理员共享。详见 /ic-workspace/index.html?view=privacy。
       </p>
     </article>
   );

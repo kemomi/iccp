@@ -5,6 +5,8 @@ import { createHash } from 'node:crypto';
 import { env, isDemo } from './env.js';
 import { swr } from './cache.js';
 import * as repo from './repo.js';
+import { pool } from './db.js';
+import { registerWorkspace } from './workspace.js';
 import { getFx } from './providers/fx.js';
 import { CATEGORIES, DATA_DISCLAIMER } from '@iccp/shared';
 
@@ -54,6 +56,8 @@ app.post('/api/search', async (req) => {
   await repo.logSearch(text, ipHash);
   return { ok: true };
 });
+
+if (process.env.WORKSPACE_ENABLED === 'true') registerWorkspace(app,pool,{origin:process.env.WORKSPACE_ORIGIN ?? 'http://localhost:3000'});
 
 app.listen({ host: '0.0.0.0', port: env.PORT })
   .then(() => console.log(`api on :${env.PORT} mode=${env.DATA_MODE}`));

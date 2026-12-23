@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"IC Sakura 料号工作台","version":"0.1.0","description":"打开独立 BOM 工作台及 IC 交易网官方查询，不读取网页或账号凭据。","action":{"default_title":"IC Sakura","default_popup":"popup.html"}}

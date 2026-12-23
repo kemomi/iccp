@@ -8,6 +8,7 @@ import { useApp } from './Providers';
 const NAV = [
   { href: '/hot', label: '当下热搜' },
   { href: '/watchlist', label: '关注清单' },
+  { href: '/ic-workspace/index.html', label: '库存工作台' },
   { href: '/radar', label: '电子雷达' },
   { href: '/brand/ti', label: 'TI 抢料王' },
   { href: '/brand/adi', label: 'ADI 抢料王' },

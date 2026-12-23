@@ -23,6 +23,19 @@ server {
   gzip on;
   gzip_types text/css application/javascript application/json image/svg+xml;
 
+  # Authenticated workspace endpoints must never share the public market cache.
+  location ^~ /api/workspace/ {
+    limit_req zone=api burst=30 nodelay;
+    client_max_body_size 4m;
+    proxy_pass http://api_up;
+    proxy_cache off;
+    proxy_no_cache 1;
+    proxy_cache_bypass 1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    add_header Cache-Control "private, no-store" always;
+  }
+
   location /api/ {
     limit_req zone=api burst=30 nodelay;
     proxy_pass http://api_up;

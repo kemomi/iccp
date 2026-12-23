@@ -10,6 +10,8 @@ jobs:
       - run: npm install --no-package-lock
       - name: guard
         run: bash scripts/guard.sh
+      - name: workspace isolation tests
+        run: npm -w @iccp/api run test:workspace
       - name: build api
         run: npm -w @iccp/api run build
       - name: build web

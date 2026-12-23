@@ -21,7 +21,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main className="mx-auto max-w-7xl px-4 py-6">{children}</main>
           <footer className="mx-auto max-w-7xl px-4 py-10 text-xs muted">
             <p>{meta.disclaimer}</p>
-            <p className="mt-1">开源项目 · MIT License · 无账号体系 · 数据仅存于你的浏览器</p>
+            <p className="mt-1">开源项目 · MIT License · 公开行情无需登录 · 库存工作台独立登录，默认私有</p>
           </footer>
         </Providers>
       </body>
