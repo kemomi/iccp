@@ -1,1 +1,1 @@
-{"manifest_version":3,"name":"IC Sakura 库存趋势","version":"0.2.0","description":"料号库存趋势、本地 BOM、用户主动授权的库存上传；不读取第三方页面或账号凭据。","permissions":["storage"],"host_permissions":["https://ic.oksakura.com/*"],"action":{"default_title":"IC Sakura","default_popup":"popup.html"}}
+{"manifest_version":3,"name":"IC Sakura 库存趋势","version":"0.2.1","description":"料号库存趋势、本地 BOM、用户主动授权的库存上传；不读取第三方页面或账号凭据。","permissions":["storage"],"host_permissions":["https://ic.oksakura.com/*"],"action":{"default_title":"IC Sakura","default_popup":"popup.html"}}
